@@ -264,6 +264,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       sessionStorage.setItem("fc_session_active", "true");
       setUser(loggedInUser);
       localStorage.setItem("fc_user", JSON.stringify(loggedInUser));
+
+      // Upsert this account's profile into MongoDB Atlas on every login
+      try {
+        const handle = `@${loggedInUser.name.toLowerCase().replace(/\s+/g, "")}`;
+        await apiRequest(role === "seller" ? "/seller/profile" : "/buyer/profile", {
+          method: "PUT",
+          body: JSON.stringify(
+            role === "seller"
+              ? { sellerId: loggedInUser.id, name: loggedInUser.name, email: loggedInUser.email, handle }
+              : { buyerId: loggedInUser.id, name: loggedInUser.name, email: loggedInUser.email, handle },
+          ),
+        });
+      } catch (dbErr) {
+        console.warn("MongoDB profile sync notice:", dbErr);
+      }
     } catch (error: any) {
       console.error("Firebase authentication error:", error);
       let userFriendlyMessage = error?.message || "Invalid email or password. Please check your credentials.";

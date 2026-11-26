@@ -75,7 +75,7 @@ router.post("/", async (req, res) => {
       price: Number(price) || 50,
       images: images && images.length ? images : ["https://images.unsplash.com/photo-1629511565591-a1d494ad6c58?w=600&h=800&fit=crop&auto=format"],
       description: description || "Pre-loved fashion item listed for sustainable reuse.",
-      sellerId: "user-current",
+      sellerId: req.headers["x-user-id"] || req.body.sellerId || "user-current",
       sold: false,
     });
 
