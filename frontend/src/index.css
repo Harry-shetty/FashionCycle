@@ -280,15 +280,28 @@ html, body, #root {
 @media (max-width: 768px) {
   .section-pad {
     padding: 3rem 1rem !important;
+    text-align: center !important;
+  }
+  .section-pad p,
+  .hero-pad p {
+    margin-left: auto !important;
+    margin-right: auto !important;
   }
   .hero-pad {
     padding: 2.5rem 1rem 3.5rem !important;
+    text-align: center !important;
+    align-items: center !important;
+  }
+  .hero-pad > div {
+    justify-content: center !important;
   }
   .dashboard-container {
     padding: 1.25rem 0.75rem 3rem !important;
+    text-align: center !important;
   }
   .card-pad {
     padding: 1.25rem 1rem !important;
+    text-align: center !important;
   }
   .stats-grid-4 {
     grid-template-columns: repeat(2, 1fr) !important;
@@ -296,6 +309,7 @@ html, body, #root {
   }
   .stat-card-item {
     padding: 1.15rem 0.85rem !important;
+    text-align: center !important;
   }
   .two-col-grid {
     grid-template-columns: 1fr !important;
@@ -307,10 +321,16 @@ html, body, #root {
   }
   .footer-pad {
     padding: 3rem 1rem 2rem !important;
+    text-align: center !important;
   }
   .footer-grid {
     grid-template-columns: 1fr !important;
     gap: 2.5rem !important;
+    justify-items: center !important;
+  }
+  .footer-pad p {
+    margin-left: auto !important;
+    margin-right: auto !important;
   }
   .categories-grid {
     grid-template-columns: 1fr !important;
@@ -339,7 +359,8 @@ html, body, #root {
   }
   .welcome-banner-content {
     flex-direction: column !important;
-    align-items: flex-start !important;
+    align-items: center !important;
+    text-align: center !important;
     padding: 1.5rem 1.25rem !important;
     gap: 1.25rem !important;
   }
@@ -353,20 +374,33 @@ html, body, #root {
     min-width: 0 !important;
     width: 100% !important;
     padding: 1rem 0.85rem !important;
+    text-align: center !important;
   }
   .sell-prompt-container {
     height: auto !important;
     padding: 2rem 1.25rem !important;
+    text-align: center !important;
   }
   .sell-prompt-inner {
     flex-direction: column !important;
-    align-items: flex-start !important;
+    align-items: center !important;
+    text-align: center !important;
     gap: 1.25rem !important;
     padding: 0 !important;
   }
   .sell-prompt-btn {
     width: 100% !important;
     text-align: center !important;
+  }
+  /* Keep form inputs and structured rows readable */
+  input,
+  textarea,
+  select {
+    text-align: left !important;
+  }
+  .leaderboard-table-header,
+  .leaderboard-table-row {
+    text-align: left !important;
   }
 }
 
