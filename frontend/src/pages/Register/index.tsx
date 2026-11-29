@@ -6,7 +6,7 @@ import CircularLoader from "../../components/shared/CircularLoader";
 import type { UserRole } from "../../types/user.types";
 
 export default function RegisterPage() {
-  const { register, loginAsDemo } = useAuth();
+  const { register } = useAuth();
   const { showToast } = useStore();
   const navigate = useNavigate();
 
@@ -35,18 +35,6 @@ export default function RegisterPage() {
     } finally {
       setLoading(false);
     }
-  }
-
-  function handleDemoBuyer() {
-    loginAsDemo("Sophia Laurent", "buyer");
-    showToast("Signed in as Demo Buyer (Sophia Laurent) 🛍️");
-    navigate("/home");
-  }
-
-  function handleDemoSeller() {
-    loginAsDemo("Harsha EcoStudio", "seller");
-    showToast("Signed in as Demo Seller (Harsha EcoStudio) 🏷️");
-    navigate("/home");
   }
 
   const inputStyle = {
@@ -88,86 +76,6 @@ export default function RegisterPage() {
         <p style={{ fontFamily: "var(--font-body)", fontSize: "0.9rem", color: "var(--muted)" }}>
           Create your account — it&apos;s free forever
         </p>
-      </div>
-
-      {/* 1-Click Role-Based Demo Access */}
-      <div style={{ display: "flex", flexDirection: "column", gap: "0.6rem", marginBottom: "1.5rem" }}>
-        <button
-          type="button"
-          onClick={handleDemoBuyer}
-          style={{
-            width: "100%",
-            background: "rgba(138,223,122,0.12)",
-            border: "1px solid var(--accent)",
-            color: "var(--accent)",
-            borderRadius: "100px",
-            padding: "0.8rem",
-            fontSize: "0.9rem",
-            fontWeight: 700,
-            fontFamily: "var(--font-body)",
-            cursor: "pointer",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: "0.5rem",
-            transition: "transform 0.2s, background 0.2s",
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.transform = "scale(1.02)";
-            e.currentTarget.style.background = "rgba(138,223,122,0.2)";
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.transform = "scale(1)";
-            e.currentTarget.style.background = "rgba(138,223,122,0.12)";
-          }}
-        >
-          <span>🛍️</span> Quick Demo as Buyer
-        </button>
-
-        <button
-          type="button"
-          onClick={handleDemoSeller}
-          style={{
-            width: "100%",
-            background: "rgba(234, 179, 8, 0.12)",
-            border: "1px solid rgba(234, 179, 8, 0.45)",
-            color: "#facc15",
-            borderRadius: "100px",
-            padding: "0.8rem",
-            fontSize: "0.9rem",
-            fontWeight: 700,
-            fontFamily: "var(--font-body)",
-            cursor: "pointer",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: "0.5rem",
-            transition: "transform 0.2s, background 0.2s",
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.transform = "scale(1.02)";
-            e.currentTarget.style.background = "rgba(234, 179, 8, 0.2)";
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.transform = "scale(1)";
-            e.currentTarget.style.background = "rgba(234, 179, 8, 0.12)";
-          }}
-        >
-          <span>🏷️</span> Quick Demo as Seller
-        </button>
-      </div>
-
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: "1rem",
-          marginBottom: "1.5rem",
-        }}
-      >
-        <div style={{ flex: 1, height: "1px", background: "var(--border)" }} />
-        <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.65rem", color: "var(--muted)" }}>OR CREATE AN ACCOUNT</span>
-        <div style={{ flex: 1, height: "1px", background: "var(--border)" }} />
       </div>
 
       {/* Role Selection Tabs */}

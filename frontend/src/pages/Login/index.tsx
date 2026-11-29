@@ -5,7 +5,7 @@ import { useStore } from "../../contexts/StoreContext";
 import CircularLoader from "../../components/shared/CircularLoader";
 
 export default function LoginPage() {
-  const { login, loginAsDemo, isAuthenticated, isSeller } = useAuth();
+  const { login, isAuthenticated } = useAuth();
   const { showToast } = useStore();
   const navigate = useNavigate();
 
@@ -67,18 +67,6 @@ export default function LoginPage() {
     } finally {
       setLoading(false);
     }
-  }
-
-  function handleDemoBuyer() {
-    loginAsDemo("Sophia Laurent", "buyer");
-    showToast("Signed in as Demo Buyer (Sophia Laurent) 🛍️");
-    navigate("/home");
-  }
-
-  function handleDemoSeller() {
-    loginAsDemo("Harsha EcoStudio", "seller");
-    showToast("Signed in as Demo Seller (Harsha EcoStudio) 🏷️");
-    navigate("/home");
   }
 
   const inputStyle = {
@@ -199,52 +187,6 @@ export default function LoginPage() {
         >
           <span>🏷️</span> Sign in as Seller (admin@gmail.com)
         </button>
-
-        {/* Instant 1-Click Demo Options */}
-        <div style={{ display: "flex", gap: "0.5rem", marginTop: "0.2rem" }}>
-          <button
-            type="button"
-            onClick={handleDemoBuyer}
-            style={{
-              flex: 1,
-              background: "rgba(255,255,255,0.03)",
-              border: "1px dashed var(--accent)",
-              color: "var(--accent)",
-              borderRadius: "100px",
-              padding: "0.5rem",
-              fontSize: "0.74rem",
-              fontWeight: 600,
-              fontFamily: "var(--font-mono)",
-              cursor: "pointer",
-              transition: "background 0.2s",
-            }}
-            onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(138,223,122,0.12)")}
-            onMouseLeave={(e) => (e.currentTarget.style.background = "rgba(255,255,255,0.03)")}
-          >
-            ⚡ Demo Buyer
-          </button>
-          <button
-            type="button"
-            onClick={handleDemoSeller}
-            style={{
-              flex: 1,
-              background: "rgba(255,255,255,0.03)",
-              border: "1px dashed #facc15",
-              color: "#facc15",
-              borderRadius: "100px",
-              padding: "0.5rem",
-              fontSize: "0.74rem",
-              fontWeight: 600,
-              fontFamily: "var(--font-mono)",
-              cursor: "pointer",
-              transition: "background 0.2s",
-            }}
-            onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(234,179,8,0.12)")}
-            onMouseLeave={(e) => (e.currentTarget.style.background = "rgba(255,255,255,0.03)")}
-          >
-            ⚡ Demo Seller
-          </button>
-        </div>
       </div>
 
       <div

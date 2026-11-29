@@ -74,7 +74,7 @@ export default function Navbar() {
   function handleListPieceClick() {
     setMobileMenuOpen(false);
     if (!isAuthenticated) {
-      showToast("Please sign in or use Demo Login to list your pieces!", "info");
+      showToast("Please sign in to list your pieces!", "info");
       navigate("/login");
       return;
     }

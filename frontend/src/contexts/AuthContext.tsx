@@ -21,34 +21,11 @@ interface AuthContextValue {
   isBuyer: boolean;
   login: (payload: LoginPayload) => Promise<void>;
   register: (payload: RegisterPayload) => Promise<void>;
-  loginAsDemo: (name?: string, role?: UserRole) => void;
   switchRole: (newRole: UserRole) => void;
   logout: () => Promise<void>;
 }
 
 export const AuthContext = createContext<AuthContextValue | null>(null);
-
-const MOCK_BUYER_USER: User = {
-  id: "usr-buyer-01",
-  name: "Sophia Laurent",
-  email: "sophia@fashioncycle.eco",
-  role: "buyer",
-  avatar: undefined,
-  createdAt: "2024-03-15T00:00:00Z",
-  itemsSold: 0,
-  co2Saved: 38.6,
-};
-
-const MOCK_SELLER_USER: User = {
-  id: "usr-seller-admin",
-  name: "Admin Seller Studio",
-  email: "admin@gmail.com",
-  role: "seller",
-  avatar: undefined,
-  createdAt: "2024-02-10T00:00:00Z",
-  itemsSold: 18,
-  co2Saved: 74.2,
-};
 
 const PRESET_BUYER: User = {
   id: "usr-buyer-harsha",
@@ -283,7 +260,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       console.error("Firebase authentication error:", error);
       let userFriendlyMessage = error?.message || "Invalid email or password. Please check your credentials.";
       if (error?.code === "auth/user-not-found") {
-        userFriendlyMessage = "No account found with this email. Please register first or use 1-Click Demo Login.";
+        userFriendlyMessage = "No account found with this email. Please register first.";
       } else if (
         error?.code === "auth/wrong-password" ||
         error?.code === "auth/invalid-credential" ||
@@ -295,7 +272,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       } else if (error?.code === "auth/too-many-requests") {
         userFriendlyMessage = "Access temporarily disabled due to many failed attempts. Try again later.";
       } else if (error?.code === "auth/network-request-failed") {
-        userFriendlyMessage = "Network error connecting to Firebase. Please check your connection or use 1-Click Demo Login.";
+        userFriendlyMessage = "Network error connecting to Firebase. Please check your connection.";
       }
       throw new Error(userFriendlyMessage);
     } finally {
@@ -403,27 +380,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const loginAsDemo = useCallback((name?: string, demoRole: UserRole = "buyer") => {
-    sessionStorage.setItem("fc_session_active", "true");
-    const base = demoRole === "seller" ? MOCK_SELLER_USER : MOCK_BUYER_USER;
-    const demoUser: User = {
-      ...base,
-      name: name || base.name,
-      role: demoRole,
-    };
-    setUser(demoUser);
-    setToken("mock-jwt-token-active");
-    localStorage.setItem("fc_user", JSON.stringify(demoUser));
-    localStorage.setItem("fc_token", "mock-jwt-token-active");
-  }, []);
-
   const switchRole = useCallback((newRole: UserRole) => {
     setUser((prev) => {
-      if (!prev) {
-        const fallback = newRole === "seller" ? MOCK_SELLER_USER : MOCK_BUYER_USER;
-        localStorage.setItem("fc_user", JSON.stringify(fallback));
-        return fallback;
-      }
+      if (!prev) return prev;
       const updated: User = { ...prev, role: newRole };
       localStorage.setItem("fc_user", JSON.stringify(updated));
       return updated;
@@ -462,7 +421,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         isBuyer: currentRole === "buyer",
         login,
         register,
-        loginAsDemo,
         switchRole,
         logout,
       }}

@@ -278,14 +278,42 @@ html, body, #root {
 }
 
 @media (max-width: 768px) {
+  /* Global mobile centering for texts, cards, and buttons inside main & footer */
+  main,
+  footer {
+    text-align: center !important;
+  }
+  main h1,
+  main h2,
+  main h3,
+  main h4,
+  main p,
+  footer h1,
+  footer h2,
+  footer h3,
+  footer h4,
+  footer p {
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  main button,
+  main a,
+  footer button,
+  footer a {
+    justify-content: center !important;
+    text-align: center !important;
+  }
+  /* Center flex containers holding headers, badges, and button groups */
+  main div[style*="display: flex"],
+  footer div[style*="display: flex"] {
+    justify-content: center !important;
+    align-items: center !important;
+  }
+
   .section-pad {
     padding: 3rem 1rem !important;
     text-align: center !important;
-  }
-  .section-pad p,
-  .hero-pad p {
-    margin-left: auto !important;
-    margin-right: auto !important;
   }
   .hero-pad {
     padding: 2.5rem 1rem 3.5rem !important;
@@ -294,6 +322,8 @@ html, body, #root {
   }
   .hero-pad > div {
     justify-content: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
   }
   .dashboard-container {
     padding: 1.25rem 0.75rem 3rem !important;
@@ -302,22 +332,40 @@ html, body, #root {
   .card-pad {
     padding: 1.25rem 1rem !important;
     text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
   }
   .stats-grid-4 {
     grid-template-columns: repeat(2, 1fr) !important;
     gap: 0.75rem !important;
+    justify-items: center !important;
+    justify-content: center !important;
   }
   .stat-card-item {
     padding: 1.15rem 0.85rem !important;
     text-align: center !important;
+    width: 100% !important;
   }
   .two-col-grid {
     grid-template-columns: 1fr !important;
     gap: 1rem !important;
+    justify-items: center !important;
+    justify-content: center !important;
   }
   .four-col-grid {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)) !important;
     gap: 0.85rem !important;
+    justify-items: center !important;
+    justify-content: center !important;
+  }
+  .four-col-grid > *,
+  .two-col-grid > *,
+  .stats-grid-4 > *,
+  .categories-grid > * {
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
   }
   .footer-pad {
     padding: 3rem 1rem 2rem !important;
@@ -328,17 +376,15 @@ html, body, #root {
     gap: 2.5rem !important;
     justify-items: center !important;
   }
-  .footer-pad p {
-    margin-left: auto !important;
-    margin-right: auto !important;
-  }
   .categories-grid {
     grid-template-columns: 1fr !important;
+    justify-items: center !important;
   }
 
   .mobile-back-btn {
     display: inline-flex !important;
     align-items: center !important;
+    justify-content: center !important;
     gap: 0.35rem !important;
     background: rgba(255, 255, 255, 0.08) !important;
     border: 1px solid var(--border) !important;
@@ -347,15 +393,19 @@ html, body, #root {
     color: var(--accent) !important;
     font-size: 0.8rem !important;
     cursor: pointer !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
   }
   .modal-box {
     padding: 1.5rem 1rem !important;
     border-radius: 18px !important;
     max-height: 94vh !important;
+    text-align: center !important;
   }
   .modal-two-col {
     grid-template-columns: 1fr !important;
     gap: 1.25rem !important;
+    justify-items: center !important;
   }
   .welcome-banner-content {
     flex-direction: column !important;
@@ -369,6 +419,7 @@ html, body, #root {
     display: grid !important;
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) !important;
     gap: 0.75rem !important;
+    justify-items: center !important;
   }
   .welcome-stat-pill {
     min-width: 0 !important;
@@ -401,6 +452,13 @@ html, body, #root {
   .leaderboard-table-header,
   .leaderboard-table-row {
     text-align: left !important;
+  }
+  .leaderboard-table-row div[style*="display: flex"] {
+    justify-content: flex-start !important;
+  }
+  .leaderboard-mobile-stats {
+    align-items: flex-end !important;
+    text-align: right !important;
   }
 }
 
