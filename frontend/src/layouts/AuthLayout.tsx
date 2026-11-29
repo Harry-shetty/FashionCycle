@@ -2,7 +2,6 @@ import { Link, Outlet } from "react-router-dom";
 import FashionCycleLogo from "../components/shared/FashionCycleLogo";
 import ToastContainer from "../components/shared/ToastContainer";
 import ScrollToTop from "../components/shared/ScrollToTop";
-import BackButton from "../components/shared/BackButton";
 
 /**
  * Minimal centered layout for Login / Register pages.
@@ -23,11 +22,6 @@ export default function AuthLayout() {
       }}
     >
       <ScrollToTop />
-
-      {/* Top Left Back Navigation */}
-      <div style={{ position: "absolute", top: "1.75rem", left: "1.75rem" }}>
-        <BackButton fallback="/" label="Back to Site" />
-      </div>
 
       {/* Logo */}
       <Link
