@@ -649,7 +649,7 @@ function StatsRow() {
           value: userSavings,
           prefix: "",
           suffix: "₹",
-          trend: userSavings > 0 ? "↑ Saved vs buying retail" : "Start your circular wardrobe",
+          trend: userSavings > 0 ? "Saved vs buying retail" : "Start your circular wardrobe",
           up: userSavings > 0,
           link: "/impact",
         },
@@ -660,7 +660,7 @@ function StatsRow() {
           suffix: userOrdersCount === 1 ? " order" : " orders",
           trend: userOrdersCount > 0
             ? (userActiveDeliveries > 0
-                ? `↑ ${userActiveDeliveries} active ${userActiveDeliveries === 1 ? "delivery" : "deliveries"}`
+                ? `${userActiveDeliveries} active ${userActiveDeliveries === 1 ? "delivery" : "deliveries"}`
                 : "All orders delivered")
             : "No orders placed yet",
           up: userOrdersCount > 0,
@@ -671,7 +671,7 @@ function StatsRow() {
           value: userWater,
           prefix: "",
           suffix: " L",
-          trend: userWater > 0 ? "↑ Freshwater preserved" : "Conserve water with each order",
+          trend: userWater > 0 ? "Freshwater preserved" : "Conserve water with each order",
           up: userWater > 0,
           link: "/impact",
         },
@@ -680,7 +680,7 @@ function StatsRow() {
           value: userCo2,
           prefix: "",
           suffix: " kg",
-          trend: userCo2 > 0 ? "↑ Your conscious footprint" : "Reduce carbon by thrifting",
+          trend: userCo2 > 0 ? "Your conscious footprint" : "Reduce carbon by thrifting",
           up: userCo2 > 0,
           link: "/impact",
         },
