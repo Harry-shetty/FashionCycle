@@ -753,7 +753,7 @@ export default function ProductDetailPage() {
           {/* Tile 1: Sustainability Matrix */}
           <div
             style={{
-              background: "linear-gradient(135deg, rgba(138,223,122,0.08) 0%, rgba(20,20,16,0.6) 100%)",
+              background: "rgba(20,20,16,0.85)",
               border: "1px solid rgba(138,223,122,0.25)",
               borderRadius: "24px",
               padding: "2.5rem 2rem",
@@ -849,7 +849,7 @@ export default function ProductDetailPage() {
                 width: "72px",
                 height: "72px",
                 borderRadius: "50%",
-                background: "linear-gradient(135deg, var(--accent), var(--accent2))",
+                background: "var(--accent)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",

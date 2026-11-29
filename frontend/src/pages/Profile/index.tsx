@@ -3,7 +3,6 @@ import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
 import { useStore } from "../../contexts/StoreContext";
 import { apiRequest } from "../../services/api";
-import BackButton from "../../components/shared/BackButton";
 
 export default function ProfilePage() {
   const { user, role, isSeller, isBuyer, switchRole, logout } = useAuth();
@@ -56,11 +55,6 @@ export default function ProfilePage() {
   return (
     <section className="section-pad" style={{ minHeight: "100vh", padding: "4rem 2rem 6rem", background: "var(--bg)" }}>
       <div style={{ maxWidth: "840px", margin: "0 auto" }}>
-        {/* Top Back Navigation */}
-        <div style={{ marginBottom: "2rem" }}>
-          <BackButton fallback="/home" label="Back to Home" />
-        </div>
-
         {/* Profile header */}
         <div
           className="reveal"
@@ -81,7 +75,7 @@ export default function ProfilePage() {
               width: 84,
               height: 84,
               borderRadius: "50%",
-              background: "linear-gradient(135deg, var(--accent), var(--accent2))",
+              background: "var(--accent)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",

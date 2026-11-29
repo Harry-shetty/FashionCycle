@@ -22,7 +22,7 @@ export default function ImpactBanner() {
           position: "absolute",
           inset: 0,
           backgroundImage:
-            "radial-gradient(circle at 20% 50%, rgba(0,0,0,0.04) 1px, transparent 1px)",
+            "none",
           backgroundSize: "40px 40px",
         }}
       />

@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useStore } from "../../contexts/StoreContext";
-import BackButton from "../../components/shared/BackButton";
 
 export default function ImpactPage() {
   const { impact, addImpact, showToast } = useStore();
@@ -28,11 +27,6 @@ export default function ImpactPage() {
   return (
     <section className="section-pad" style={{ minHeight: "100vh", padding: "4rem 2rem 6rem", background: "var(--bg)" }}>
       <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
-        {/* Top Back Navigation */}
-        <div style={{ marginBottom: "2rem" }}>
-          <BackButton fallback="/home" label="Back to Home" />
-        </div>
-
         {/* Header */}
         <div className="reveal" style={{ marginBottom: "3rem" }}>
           <div style={{ fontFamily: "var(--font-mono)", fontSize: "0.75rem", color: "var(--accent)", letterSpacing: "0.1em", marginBottom: "0.75rem" }}>
@@ -179,7 +173,7 @@ export default function ImpactPage() {
         <div
           className="reveal"
           style={{
-            background: "linear-gradient(135deg, #0d1f0d, #0d1810)",
+            background: "#0f1a0e",
             border: "1px solid rgba(138,223,122,0.25)",
             borderRadius: "24px",
             padding: "2.5rem",

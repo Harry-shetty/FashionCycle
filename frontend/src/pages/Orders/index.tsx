@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { useStore, type OrderItem } from "../../contexts/StoreContext";
 import { useAuth } from "../../hooks/useAuth";
 import { useReveal } from "../../hooks/useReveal";
-import BackButton from "../../components/shared/BackButton";
 
 const statusColor: Record<string, string> = {
   Delivered: "var(--accent)",
@@ -47,11 +46,6 @@ export default function OrdersPage() {
   return (
     <section className="section-pad" style={{ minHeight: "100vh", padding: "4rem 2rem 6rem", background: "var(--bg)" }}>
       <div style={{ maxWidth: "1000px", margin: "0 auto" }}>
-        {/* Top Back Navigation */}
-        <div style={{ marginBottom: "2rem" }}>
-          <BackButton fallback="/home" label="Back to Home" />
-        </div>
-
         {/* Header */}
         <div
           className="reveal"

@@ -108,7 +108,7 @@ export default function Categories() {
                 style={{
                   position: "absolute",
                   inset: 0,
-                  background: "linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 60%)",
+                  background: "rgba(0,0,0,0.45)",
                 }}
               />
               <div

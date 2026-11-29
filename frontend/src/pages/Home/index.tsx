@@ -54,9 +54,6 @@ function WelcomeBanner() {
   const navigate = useNavigate();
 
   const isDemo = user?.email === "harsha@gmail.com" || user?.email === "admin@gmail.com";
-  const firstName = (user?.name || (isSeller ? "STUDIO" : "BUYER")).split(" ")[0].toUpperCase();
-  const hour = new Date().getHours();
-  const greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
 
   const userListings = isSeller ? listings.filter((l) => !l.sold) : [];
   const activeCount = isDemo ? (userListings.length || 5) : userListings.length;
@@ -178,54 +175,8 @@ function WelcomeBanner() {
         marginBottom: "2rem",
       }}
     >
-      {/* Left Column: Greeting, Main Headline & Subtext */}
+      {/* Left Column: Main Headline & Subtext */}
       <div style={{ position: "relative", zIndex: 1, maxWidth: "560px", flex: 1 }}>
-        {/* Pulsing Status Tag */}
-        <div
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "8px",
-            background: "rgba(138,223,122,0.08)",
-            border: "1px solid rgba(138,223,122,0.25)",
-            padding: "4px 12px",
-            borderRadius: "100px",
-            marginBottom: "0.85rem",
-          }}
-        >
-          <span
-            style={{
-              width: "7px",
-              height: "7px",
-              borderRadius: "50%",
-              background: "var(--accent)",
-              boxShadow: "0 0 8px var(--accent)",
-              animation: "pulse-dot 2s infinite ease-in-out",
-            }}
-          />
-          <span
-            style={{
-              fontFamily: "var(--font-mono)",
-              fontSize: "0.68rem",
-              color: "var(--accent)",
-              letterSpacing: "0.12em",
-              fontWeight: 700,
-            }}
-          >
-            {greeting.toUpperCase()}, {firstName}
-          </span>
-          <span
-            style={{
-              display: "inline-block",
-              color: "var(--accent)",
-              fontSize: "0.75rem",
-              animation: "spin-slow 16s linear infinite",
-            }}
-          >
-            ✦
-          </span>
-        </div>
-
         {/* Elegant Headline */}
         <h1
           style={{
@@ -1426,7 +1377,7 @@ function BuyerCuratedDrops() {
                     onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.03)")}
                     onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
                   >
-                    ⚡ View & Buy
+                    View & Buy
                   </button>
                 </div>
               </div>
@@ -1694,7 +1645,7 @@ function OrdersAndLeaderboard() {
                   height: 36,
                   borderRadius: "50%",
                   background: leader.isCurrentUser
-                    ? "linear-gradient(135deg,var(--accent),var(--accent2))"
+                    ? "var(--accent)"
                     : "rgba(255,255,255,0.08)",
                   display: "flex",
                   alignItems: "center",
@@ -1970,7 +1921,7 @@ function ActivityFeed() {
                         width: 22,
                         height: 22,
                         borderRadius: "50%",
-                        background: "linear-gradient(135deg,var(--accent),var(--accent2))",
+                        background: "var(--accent)",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
@@ -2292,7 +2243,7 @@ function ImpactTracker() {
       onClick={() => navigate("/impact")}
       style={{
         ...card,
-        background: "linear-gradient(135deg,#0a1a0a,#121a08)",
+        background: "#0f170d",
         border: "1px solid rgba(138,223,122,0.15)",
         padding: "1.75rem",
         marginBottom: "1.5rem",
@@ -2641,7 +2592,7 @@ function SellPrompt() {
         style={{
           position: "absolute",
           inset: 0,
-          background: "linear-gradient(to right, rgba(10,10,8,0.95) 0%, rgba(10,10,8,0.4) 100%)",
+          background: "rgba(10,10,8,0.72)",
         }}
       />
       <div
@@ -2748,7 +2699,7 @@ function BuyerShoppingBanner() {
         style={{
           position: "absolute",
           inset: 0,
-          background: "linear-gradient(to right, rgba(10,10,8,0.95) 0%, rgba(10,10,8,0.4) 100%)",
+          background: "rgba(10,10,8,0.72)",
         }}
       />
       <div

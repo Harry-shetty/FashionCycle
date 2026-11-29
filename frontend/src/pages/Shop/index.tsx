@@ -3,7 +3,6 @@ import { useSearchParams, useNavigate, Navigate } from "react-router-dom";
 import { useStore } from "../../contexts/StoreContext";
 import { useAuth } from "../../hooks/useAuth";
 import type { Listing, Category, Condition } from "../../types/listing.types";
-import BackButton from "../../components/shared/BackButton";
 
 const conditionColor: Record<string, string> = {
   "Like New": "#8adf7a",
@@ -88,11 +87,6 @@ export default function ShopPage() {
   return (
     <section className="section-pad" style={{ minHeight: "100vh", padding: "4rem 2rem 6rem", background: "var(--bg)" }}>
       <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
-        {/* Top Back Navigation */}
-        <div style={{ marginBottom: "2rem" }}>
-          <BackButton fallback="/home" label="Back to Home" />
-        </div>
-
         {/* Header */}
         <div
           className="reveal"

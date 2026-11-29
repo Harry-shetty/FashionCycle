@@ -3,7 +3,6 @@ import { Link, useNavigate } from "react-router-dom";
 import { useStore, type Listing } from "../../contexts/StoreContext";
 import { useAuth } from "../../hooks/useAuth";
 import { apiRequest } from "../../services/api";
-import BackButton from "../../components/shared/BackButton";
 
 interface CommunityPostItem {
   _id?: string;
@@ -687,9 +686,8 @@ export default function CommunityPage() {
     <section className="section-pad" style={{ minHeight: "100vh", padding: "4rem 2rem 6rem", background: "var(--bg)" }}>
       <div style={{ maxWidth: "1180px", margin: "0 auto" }}>
         
-        {/* Navigation Breadcrumb & Back Button */}
+        {/* Navigation Breadcrumb */}
         <div style={{ display: "flex", alignItems: "center", gap: "1rem", marginBottom: "2rem", flexWrap: "wrap" }}>
-          <BackButton fallback="/home" label="Back to Home" />
           <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontFamily: "var(--font-mono)", fontSize: "0.8rem", color: "var(--muted)" }}>
             <Link to="/home" style={{ color: "var(--muted)", textDecoration: "none" }}>Home</Link>
             <span>/</span>
@@ -708,7 +706,7 @@ export default function CommunityPage() {
             {/* PART 1: THE SELLER'S ABOUT (INSTAGRAM "MY ACCOUNT" STYLE) */}
             <div
               style={{
-                background: "linear-gradient(180deg, rgba(20,20,16,0.98) 0%, rgba(12,12,10,0.98) 100%)",
+                background: "rgba(16,16,13,0.98)",
                 border: "1px solid rgba(255,255,255,0.08)",
                 borderRadius: "28px",
                 padding: "2.5rem clamp(1.5rem, 4vw, 3rem)",
@@ -726,7 +724,7 @@ export default function CommunityPage() {
                   left: 0,
                   right: 0,
                   height: "4px",
-                  background: "linear-gradient(90deg, #facc15, var(--accent), #38bdf8)",
+                  background: "var(--accent)",
                 }}
               />
 
@@ -750,7 +748,7 @@ export default function CommunityPage() {
                       height: "104px",
                       borderRadius: "50%",
                       padding: "3px",
-                      background: "linear-gradient(45deg, #facc15, #8adf7a, #38bdf8)",
+                      background: "var(--accent)",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
@@ -1187,7 +1185,7 @@ export default function CommunityPage() {
                             style={{
                               position: "absolute",
                               inset: 0,
-                              background: "linear-gradient(to top, rgba(10,10,8,0.95) 0%, rgba(10,10,8,0.4) 60%, transparent 100%)",
+                              background: "rgba(10,10,8,0.65)",
                               opacity: 0,
                               transition: "opacity 0.25s ease",
                               display: "flex",
@@ -1350,7 +1348,7 @@ export default function CommunityPage() {
                               height: "64px",
                               borderRadius: "50%",
                               padding: "2px",
-                              background: "linear-gradient(45deg, var(--accent), var(--accent2))",
+                              background: "var(--accent)",
                               flexShrink: 0,
                               display: "flex",
                               alignItems: "center",
@@ -1727,7 +1725,7 @@ export default function CommunityPage() {
                               width: "50px",
                               height: "50px",
                               borderRadius: "50%",
-                              background: "linear-gradient(135deg, rgba(138,223,122,0.2), rgba(255,255,255,0.04))",
+                              background: "rgba(138,223,122,0.12)",
                               border: isRank1 ? "2px solid #facc15" : "2px solid rgba(138,223,122,0.35)",
                               display: "flex",
                               alignItems: "center",
@@ -2001,7 +1999,7 @@ export default function CommunityPage() {
                                   width: "58px",
                                   height: "58px",
                                   borderRadius: "50%",
-                                  background: "linear-gradient(45deg, var(--accent), #38bdf8)",
+                                  background: "var(--accent)",
                                   padding: "2px",
                                   display: "flex",
                                   alignItems: "center",
@@ -2154,7 +2152,7 @@ export default function CommunityPage() {
                                 height: "64px",
                                 borderRadius: "50%",
                                 padding: "2px",
-                                background: "linear-gradient(45deg, var(--accent), var(--accent2))",
+                                background: "var(--accent)",
                                 flexShrink: 0,
                                 display: "flex",
                                 alignItems: "center",

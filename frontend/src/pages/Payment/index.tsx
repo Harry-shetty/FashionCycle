@@ -216,7 +216,7 @@ export default function PaymentPage() {
                 left: 0,
                 right: 0,
                 height: "5px",
-                background: "linear-gradient(90deg, var(--accent), var(--accent2))",
+                background: "var(--accent)",
               }}
             />
 

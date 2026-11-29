@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
 import { useLeaderboard, type LeaderboardPeriod } from "../../hooks/useLeaderboard";
-import BackButton from "../../components/shared/BackButton";
 
 export default function LeaderboardPage() {
   const { user } = useAuth();
@@ -12,11 +11,6 @@ export default function LeaderboardPage() {
   return (
     <section className="section-pad" style={{ minHeight: "100vh", padding: "4rem 2rem 6rem", background: "var(--bg)" }}>
       <div style={{ maxWidth: "1080px", margin: "0 auto" }}>
-        {/* Top Back Navigation */}
-        <div style={{ marginBottom: "2rem" }}>
-          <BackButton fallback="/home" label="Back to Home" />
-        </div>
-
         {/* Header */}
         <div className="reveal" style={{ textAlign: "center", marginBottom: "3rem" }}>
           <div
@@ -149,7 +143,7 @@ export default function LeaderboardPage() {
                 data-delay={idx * 100}
                 style={{
                   background: isFirst
-                    ? "radial-gradient(ellipse at top, rgba(138,223,122,0.18) 0%, rgba(19,19,16,0.95) 75%)"
+                    ? "rgba(19,19,16,0.95)"
                     : "var(--card-bg)",
                   border: isFirst ? "1px solid rgba(138,223,122,0.4)" : "1px solid var(--border)",
                   borderRadius: "24px",
@@ -180,7 +174,7 @@ export default function LeaderboardPage() {
                     height: isFirst ? 76 : 64,
                     borderRadius: "50%",
                     background: isFirst
-                      ? "linear-gradient(135deg, var(--accent), var(--accent2))"
+                      ? "var(--accent)"
                       : "rgba(255,255,255,0.08)",
                     color: isFirst ? "#0a0a08" : "var(--fg)",
                     margin: "0 auto 1rem",
@@ -320,7 +314,7 @@ export default function LeaderboardPage() {
                       height: 40,
                       borderRadius: "50%",
                       background: item.isCurrentUser
-                        ? "linear-gradient(135deg, var(--accent), var(--accent2))"
+                        ? "var(--accent)"
                         : "rgba(255,255,255,0.08)",
                       color: item.isCurrentUser ? "#0a0a08" : "var(--fg)",
                       display: "flex",
@@ -422,7 +416,7 @@ export default function LeaderboardPage() {
         <div
           className="leaderboard-cta-banner"
           style={{
-            background: "linear-gradient(135deg, #0e1e0f 0%, #152210 100%)",
+            background: "#111a10",
             border: "1px solid rgba(138,223,122,0.25)",
             borderRadius: "20px",
             padding: "2rem 2.5rem",

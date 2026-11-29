@@ -212,7 +212,7 @@ export default function Hero() {
           style={{
             position: "absolute",
             inset: 0,
-            background: "linear-gradient(to right, var(--bg) 0%, transparent 30%)",
+            background: "rgba(10,10,8,0.2)",
           }}
         />
 

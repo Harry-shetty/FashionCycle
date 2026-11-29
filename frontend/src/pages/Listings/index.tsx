@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useStore, type Listing } from "../../contexts/StoreContext";
 import { useAuth } from "../../hooks/useAuth";
 import type { Category, Condition } from "../../types/listing.types";
-import BackButton from "../../components/shared/BackButton";
 
 const CATEGORIES: Category[] = [
   "Jackets",
@@ -82,11 +81,6 @@ export default function ListingsPage() {
   return (
     <section className="section-pad" style={{ minHeight: "100vh", padding: "3.5rem 2rem 6rem", background: "var(--bg)" }}>
       <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
-        {/* Top Back Navigation */}
-        <div style={{ marginBottom: "1.75rem" }}>
-          <BackButton fallback="/home" label="Back to Home" />
-        </div>
-
         {/* Header & Seller Badge */}
         <div
           className="reveal"

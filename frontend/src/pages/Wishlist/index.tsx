@@ -169,7 +169,7 @@ export default function WishlistPage() {
         {/* Hero Header */}
         <div
           style={{
-            background: "linear-gradient(135deg, rgba(20,20,16,0.95), rgba(10,10,8,0.95))",
+            background: "var(--card-bg)",
             border: "1px solid var(--border)",
             borderRadius: "24px",
             padding: "2.5rem clamp(1.5rem, 4vw, 3rem)",
@@ -186,7 +186,7 @@ export default function WishlistPage() {
               right: "-50px",
               width: "250px",
               height: "250px",
-              background: "radial-gradient(circle, rgba(138,223,122,0.12) 0%, transparent 70%)",
+              background: "transparent",
               filter: "blur(40px)",
               pointerEvents: "none",
             }}

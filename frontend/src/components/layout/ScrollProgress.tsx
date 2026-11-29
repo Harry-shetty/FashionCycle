@@ -50,7 +50,7 @@ export default function ScrollProgress() {
         style={{
           width: `${scrollProgress}%`,
           height: "100%",
-          background: "linear-gradient(90deg, var(--accent) 0%, #38bdf8 50%, #a78bfa 100%)",
+          background: "var(--accent)",
           boxShadow: "0 0 10px rgba(138,223,122,0.7), 0 0 4px #38bdf8",
           transition: "width 0.08s ease-out",
           borderRadius: "0 2px 2px 0",

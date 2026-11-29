@@ -23,7 +23,7 @@ export default function CTASection() {
           width: "600px",
           height: "600px",
           borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(138,223,122,0.08) 0%, transparent 70%)",
+          background: "transparent",
           pointerEvents: "none",
         }}
       />
