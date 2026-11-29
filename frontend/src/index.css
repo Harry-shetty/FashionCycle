@@ -304,11 +304,11 @@ html, body, #root {
     justify-content: center !important;
     text-align: center !important;
   }
-  /* Center flex containers holding headers, badges, and button groups */
-  main div[style*="display: flex"],
-  footer div[style*="display: flex"] {
+  /* Center horizontal flex rows (headers, button groups, badges) without collapsing flex-column cards */
+  main div[style*="display: flex"]:not([style*="flex-direction: column"]),
+  footer div[style*="display: flex"]:not([style*="flex-direction: column"]) {
     justify-content: center !important;
-    align-items: center !important;
+    gap: 0.5rem;
   }
 
   .section-pad {
@@ -366,6 +366,7 @@ html, body, #root {
     margin-left: auto !important;
     margin-right: auto !important;
     text-align: center !important;
+    align-items: stretch !important;
   }
   .footer-pad {
     padding: 3rem 1rem 2rem !important;

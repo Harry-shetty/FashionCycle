@@ -1135,6 +1135,7 @@ function ThriftProductImage({
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
+        width: "100%",
         aspectRatio,
         position: "relative",
         overflow: "hidden",
