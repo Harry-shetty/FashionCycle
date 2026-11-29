@@ -1399,11 +1399,12 @@ function BuyerCuratedDrops() {
                   </div>
                 </div>
 
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.5rem", marginTop: "auto" }}>
-                  <div style={{ fontFamily: "var(--font-display)", fontSize: "1.1rem", fontWeight: 800, color: "var(--accent)" }}>
+                <div className="card-price-action-row" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.5rem", marginTop: "auto" }}>
+                  <div style={{ fontFamily: "var(--font-display)", fontSize: "1.1rem", fontWeight: 800, color: "var(--accent)", whiteSpace: "nowrap" }}>
                     {item.price}₹
                   </div>
                   <button
+                    className="view-buy-btn"
                     onClick={(e) => {
                       e.stopPropagation();
                       navigate(`/product/${item.id}`);
@@ -1417,6 +1418,8 @@ function BuyerCuratedDrops() {
                       fontFamily: "var(--font-body)",
                       fontSize: "0.8rem",
                       fontWeight: 700,
+                      whiteSpace: "nowrap",
+                      flexShrink: 0,
                       cursor: "pointer",
                       transition: "transform 0.15s ease",
                     }}

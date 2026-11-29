@@ -444,6 +444,21 @@ html, body, #root {
     width: 100% !important;
     text-align: center !important;
   }
+  .card-price-action-row {
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.45rem !important;
+  }
+  .view-buy-btn {
+    width: 100% !important;
+    white-space: nowrap !important;
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.76rem !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
   /* Keep form inputs and structured rows readable */
   input,
   textarea,
